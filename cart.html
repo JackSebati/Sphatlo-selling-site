@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Your Cart</h1>
+    <div id="cart"></div>
+    <button onclick="confirmOrder()">Confirm Order</button>
+    <button onclick="cancelOrder()">Cancel Order</button>
+<button onclick="clearSpecificItem()">Clears Cart</button>
+    <script>
+        const cartItems = JSON.parse(localStorage.getItem('cartitems')) || [];
+        const cartDiv = document.getElementById('cart');
+        cartItems.forEach(item => {
+            cartDiv.innerHTML += `
+                <div>
+                    <img src="${item.image}" alt="Item Image">
+                    <p>Price:R ${item.price}</p>
+                    <p>Description: ${item.description}</p>
+                </div>
+            `;
+        });
+        function confirmOrder() {
+            const address = prompt("Enter your address:");
+            const accountNumber = prompt("Enter your account number:");
+            const bankType = prompt("Enter your bank type:");
+            const phoneNumber = prompt("Enter your phone number:");
+            const receipt = { address, accountNumber, bankType, phoneNumber, cartItems };
+            localStorage.setItem('receipt', JSON.stringify(receipt));
+            window.location.href = 'receipt.html';
+        }
+
+        function cancelOrder() {
+            alert("The order was cancelled");
+            window.location.href = 'home.html';
+        }
+function clearSpecificItem() {
+            // Remove the item with the key 'username'
+            localStorage.removeItem('cartitems');
+            document.getElementById('output').textContent = 'Item "cartitems" cleared from local storage.';
+            displayData(); // Update display after clearing
+        }
+
+    </script>
+<a href = "home.html">Menu</a>
+</body>
+</html>

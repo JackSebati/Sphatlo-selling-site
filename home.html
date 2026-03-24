@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <h1>Welcome to Kota Masters, the place to enjoy sphatlo</h1>
+    <h2>Menu Items &nbsp;&nbsp;&nbsp;&nbsp<a href = "cart.html">Cart</a></h2>
+    <div id="menu"></div>
+    <script>
+        const menuItems = JSON.parse(localStorage.getItem('menuitems')) || [];
+        const menuDiv = document.getElementById('menu');
+        menuItems.forEach(item => {
+            menuDiv.innerHTML += `
+                <div>
+                    <img src="${item.image}" alt="Item Image">
+                    <p>Price:R ${item.price}</p>
+                    <p>Description: ${item.description}</p>
+                    <button onclick="addToCart('${item.image}', '${item.price}', '${item.description}')">Add to Cart</button>
+                </div>
+            `;
+        });
+
+        function addToCart(image, price, description) {
+            const cartItems = JSON.parse(localStorage.getItem('cartitems')) || [];
+            cartItems.push({ image, price, description });
+            localStorage.setItem('cartitems', JSON.stringify(cartItems));
+            window.location.href = 'cart.html';
+        }
+    </script>
+
+<footer class="footer">
+    <ul>
+        <li><a href = "login.html">Admin</a></li>
+        <li><a href="contactpage.html">Contact US</a></li>
+    </ul>
+</footer>
+</body>
+</html>

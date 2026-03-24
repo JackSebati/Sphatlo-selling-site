@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipt</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Receipt</h1>
+    <div id="receipt"></div>
+    <button onclick="trackOrder()">Track Order</button>
+    <script>
+        const receipt = JSON.parse(localStorage.getItem('receipt'));
+        const receiptDiv = document.getElementById('receipt');
+        receiptDiv.innerHTML += `<p>Address: ${receipt.address}</p>`;
+        receiptDiv.innerHTML += `<p>Account Number: ${receipt.accountNumber}</p>`;
+        receiptDiv.innerHTML += `<p>Bank Type: ${receipt.bankType}</p>`;
+        receiptDiv.innerHTML += `<p>Phone Number: ${receipt.phoneNumber}</p>`;
+        receipt.cartItems.forEach(item => {
+            receiptDiv.innerHTML += `
+                <div>
+                    <img src="${item.image}" alt="Item Image">
+                    <p>Price:R ${item.price}</p>
+                    <p>Description: ${item.description}</p>
+                </div>
+            `;
+        });
+
+        function trackOrder() {
+            window.location.href = 'trackandfeedback.html';
+        }
+    </script>
+</body>
+</html>

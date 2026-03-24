@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Login</h1>
+    <input type="text" id="username" placeholder="Username">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <button onclick="resetPassword()">Password Reset</button>
+    <script>
+        function login() {
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const loginDetails = JSON.parse(localStorage.getItem('logindetails')) || [];
+            const user = loginDetails.find(user => user.username === username && user.email === email && user.password === password);
+            if (user) {
+                window.location.href = 'admin.html';
+            } else {
+                alert("Login details unknown, create an account");
+                window.location.href = 'register.html';
+            }
+        }
+
+        function resetPassword() {
+            window.location.href = 'passwordreset.html';
+        }
+    </script>
+</body>
+</html>

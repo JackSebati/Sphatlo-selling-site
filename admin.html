@@ -1,0 +1,32 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Admin Menu</h1>
+    <input type="file" id="imageUpload">
+    <input type="text" id="description" placeholder="Description">
+    <input type="text" id="price" placeholder="Price">
+    <button onclick="updateMenu()">Update Menu</button>
+    <button onclick="deleteMenu()">Delete Menu</button>
+    <script>
+        function updateMenu() {
+            const image = document.getElementById('imageUpload').files[0].name; // Simplified for demo
+            const description = document.getElementById('description').value;
+            const price = document.getElementById('price').value;
+            const menuItems = JSON.parse(localStorage.getItem('menuitems')) || [];
+            menuItems.push({ image, description, price });
+            localStorage.setItem('menuitems', JSON.stringify(menuItems));
+        }
+
+        function deleteMenu() {
+            localStorage.removeItem('menuitems');
+        }
+    </script>
+<a href ="home.html">Menu</a>
+</body>
+</html>

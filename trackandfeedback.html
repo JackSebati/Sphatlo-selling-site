@@ -1,0 +1,24 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track and Feedback</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Track Your Order</h1>
+    <progress value="50" max="100"></progress>
+    <h2>Feedback</h2>
+    <input type="text" id="feedback" placeholder="Enter your feedback">
+    <button onclick="submitFeedback()">Submit Feedback</button>
+    <script>
+        function submitFeedback() {
+            const feedback = document.getElementById('feedback').value;
+            localStorage.setItem('feedback', feedback);
+            alert("Thanks for the feedback");
+            window.location.href = 'home.html';
+        }
+    </script>
+</body>
+</html>

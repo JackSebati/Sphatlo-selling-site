@@ -1,0 +1,29 @@
+﻿body {
+  background-image: url('kota.jpg'); /* Replace with the actual path to your image */
+  background-color: darkgreen;
+  background-size: cover; /* Adjusts image size to cover the entire element */
+  background-position: center; /* Centers the background image */
+  background-repeat: no-repeat; /* Prevents image repetition */
+}
+
+/* Fixed and recolored button styling */
+button {
+  background-color: orange; /* Orange background */
+  color: red; /* Red text */
+  padding: 10px 20px; /* Padding around text */
+  border: none; /* No border */
+  border-radius: 5px; /* Slightly rounded corners */
+  font-size: 18px;
+  cursor: pointer; /* Pointer cursor on hover */
+  transition: background-color 0.3s ease; /* Smooth background color transition */
+}
+
+button:hover {
+  background-color: darkorange; /* Darker orange on hover */
+}
+
+.my-button:active {
+  background-color: #cc5500; /* Even darker orange when clicked */
+}
+
+}
